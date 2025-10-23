@@ -15,7 +15,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:orientation="vertical">
-			<include layout="@layout/kline_layout"/>
+			<include layout="@layout/kline_layout" android:id="@+id/kline_layout" />
 			<TextView
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
