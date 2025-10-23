@@ -5,12 +5,13 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PointF
 import android.os.Bundle
+import android.view.LayoutInflater
+import androidx.appcompat.widget.Toolbar
+import com.liihuu.kline.databinding.ActivityCustomIndicatorBinding
 import com.liihuu.kline.model.MaModel
 import com.liihuu.klinechart.KLineChartView
 import com.liihuu.klinechart.component.Indicator
 import com.liihuu.klinechart.model.KLineModel
-import kotlinx.android.synthetic.main.activity_custom_indicator.*
-import kotlinx.android.synthetic.main.kline_layout.*
 import kotlin.math.max
 import kotlin.math.min
 
@@ -18,7 +19,7 @@ import kotlin.math.min
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-23-23:36
  */
-class CustomIndicatorActivity : BasicKLineActivity(),
+class CustomIndicatorActivity : BasicKLineActivity<ActivityCustomIndicatorBinding>(),
     KLineChartView.CustomIndicatorListener.CalcIndicator,
     KLineChartView.CustomIndicatorListener.CalcYAxisMinMax,
     KLineChartView.CustomIndicatorListener.TooltipLabels,
@@ -33,20 +34,26 @@ class CustomIndicatorActivity : BasicKLineActivity(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        k_line_chart.setCustomIndicatorListener(this, this, this, this, this)
-        k_line_chart.setSubIndicatorType(MA5)
-        btn_indicator_ma5.setOnClickListener {
-            k_line_chart.setSubIndicatorType(MA5)
+        binding.klineLayout.kLineChart.setCustomIndicatorListener(this, this, this, this, this)
+        binding.klineLayout.kLineChart.setSubIndicatorType(MA5)
+        binding.btnIndicatorMa5.setOnClickListener {
+            binding.klineLayout.kLineChart.setSubIndicatorType(MA5)
         }
-        btn_indicator_ma10.setOnClickListener {
-            k_line_chart.setSubIndicatorType(MA10)
+        binding.btnIndicatorMa10.setOnClickListener {
+            binding.klineLayout.kLineChart.setSubIndicatorType(MA10)
         }
-        btn_indicator_ma20.setOnClickListener {
-            k_line_chart.setSubIndicatorType(MA20)
+        binding.btnIndicatorMa20.setOnClickListener {
+            binding.klineLayout.kLineChart.setSubIndicatorType(MA20)
         }
     }
 
-    override fun generatedLayoutId(): Int = R.layout.activity_custom_indicator
+    override fun getViewBindingInflater(): (LayoutInflater) -> ActivityCustomIndicatorBinding {
+        return ActivityCustomIndicatorBinding::inflate
+    }
+
+    override fun getToolbarFromBinding(binding: ActivityCustomIndicatorBinding): Toolbar {
+        return binding.appBarLayout.toolbar
+    }
 
     override fun calcIndicator(indicatorType: String, dataList: MutableList<KLineModel>): MutableList<KLineModel> {
         return when (indicatorType) {
@@ -129,7 +136,7 @@ class CustomIndicatorActivity : BasicKLineActivity(),
     }
 
     private fun calcMa(params: Int): MutableList<KLineModel> {
-        val dataList = k_line_chart.getDataList()
+        val dataList = binding.klineLayout.kLineChart.getDataList()
         val dataSize = dataList.size
         var maSum = 0.0
         var ma: Double

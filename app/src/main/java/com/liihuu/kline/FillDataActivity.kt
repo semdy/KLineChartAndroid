@@ -2,16 +2,17 @@ package com.liihuu.kline
 
 import android.os.Bundle
 import android.os.Handler
+import android.view.LayoutInflater
+import androidx.appcompat.widget.Toolbar
+import com.liihuu.kline.databinding.ActivityFillDataBinding
 import com.liihuu.kline.utils.DataUtils
 import com.liihuu.klinechart.model.KLineModel
-import kotlinx.android.synthetic.main.activity_fill_data.*
-import kotlinx.android.synthetic.main.kline_layout.*
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-24-22:47
  */
-class FillDataActivity : BasicKLineActivity() {
+class FillDataActivity : BasicKLineActivity<ActivityFillDataBinding>() {
     private lateinit var fillDataList: MutableList<KLineModel>
     private var fillDataPos = 0
 
@@ -23,7 +24,7 @@ class FillDataActivity : BasicKLineActivity() {
     private val h = Handler {
         when (it.what) {
             MESSAGE_FILL_DATA -> {
-                k_line_chart.addData(fillDataList[fillDataPos])
+                binding.klineLayout.kLineChart.addData(fillDataList[fillDataPos])
                 fillDataPos++
                 sendDelayMessage()
             }
@@ -33,15 +34,21 @@ class FillDataActivity : BasicKLineActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val dataList = k_line_chart.getDataList()
+        val dataList = binding.klineLayout.kLineChart.getDataList()
         fillDataList = DataUtils.generatedKLineDataList(2000, dataList[dataList.size - 1].closePrice)
-        btn_fill_data.setOnClickListener {
+        binding.btnFillData.setOnClickListener {
             h.removeMessages(MESSAGE_FILL_DATA)
             sendDelayMessage()
         }
     }
 
-    override fun generatedLayoutId(): Int = R.layout.activity_fill_data
+    override fun getViewBindingInflater(): (LayoutInflater) -> ActivityFillDataBinding {
+        return ActivityFillDataBinding::inflate
+    }
+
+    override fun getToolbarFromBinding(binding: ActivityFillDataBinding): Toolbar {
+        return binding.appBarLayout.toolbar
+    }
 
     override fun generatedKLineDataCount(): Int = 200
 

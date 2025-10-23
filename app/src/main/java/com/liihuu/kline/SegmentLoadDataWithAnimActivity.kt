@@ -2,26 +2,28 @@ package com.liihuu.kline
 
 import android.os.Bundle
 import android.os.Handler
+import android.view.LayoutInflater
 import android.view.View
+import androidx.appcompat.widget.Toolbar
+import com.liihuu.kline.databinding.ActivitySegmentLoadDataWithAnimBinding
 import com.liihuu.kline.utils.DataUtils
 import com.liihuu.klinechart.KLineChartView
-import kotlinx.android.synthetic.main.activity_segment_load_data_with_anim.*
-import kotlinx.android.synthetic.main.kline_layout.*
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-24-19:09
  */
-class SegmentLoadDataWithAnimActivity : BasicKLineActivity() {
+class SegmentLoadDataWithAnimActivity : BasicKLineActivity<ActivitySegmentLoadDataWithAnimBinding>() {
+
     private val h = Handler {
         when (it.what) {
             SegmentLoadDataActivity.MESSAGE_LOAD_MORE -> {
-                loading_view.stop()
-                loading_view.visibility = View.GONE
-                val chartDataList = k_line_chart.getDataList()
+                binding.loadingView.stop()
+                binding.loadingView.visibility = View.GONE
+                val chartDataList = binding.klineLayout.kLineChart.getDataList()
                 val dataList = DataUtils.generatedKLineDataList(200, chartDataList[0].openPrice, false)
-                k_line_chart.loadComplete()
-                k_line_chart.addData(dataList)
+                binding.klineLayout.kLineChart.loadComplete()
+                binding.klineLayout.kLineChart.addData(dataList)
             }
         }
         return@Handler true
@@ -29,10 +31,10 @@ class SegmentLoadDataWithAnimActivity : BasicKLineActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        k_line_chart.loadMoreListener = object: KLineChartView.LoadMoreListener {
+        binding.klineLayout.kLineChart.loadMoreListener = object: KLineChartView.LoadMoreListener {
             override fun loadMore() {
-                loading_view.visibility = View.VISIBLE
-                loading_view.start()
+                binding.loadingView.visibility = View.VISIBLE
+                binding.loadingView.start()
                 h.sendEmptyMessageDelayed(
                     SegmentLoadDataActivity.MESSAGE_LOAD_MORE,
                     SegmentLoadDataActivity.MESSAGE_DELAY_TIME
@@ -41,7 +43,13 @@ class SegmentLoadDataWithAnimActivity : BasicKLineActivity() {
         }
     }
 
-    override fun generatedLayoutId(): Int = R.layout.activity_segment_load_data_with_anim
+    override fun getViewBindingInflater(): (LayoutInflater) -> ActivitySegmentLoadDataWithAnimBinding {
+        return ActivitySegmentLoadDataWithAnimBinding::inflate
+    }
+
+    override fun getToolbarFromBinding(binding: ActivitySegmentLoadDataWithAnimBinding): Toolbar {
+        return binding.appBarLayout.toolbar
+    }
 
     override fun generatedKLineDataCount(): Int = 200
 }

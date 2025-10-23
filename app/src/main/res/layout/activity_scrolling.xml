@@ -6,7 +6,7 @@
 	android:layout_height="match_parent"
 	android:fitsSystemWindows="true">
 
-	<include layout="@layout/app_bar_layout"/>
+	<include layout="@layout/app_bar_layout" android:id="@+id/app_bar_layout" />
 
 	<ScrollView
 		android:layout_width="match_parent"

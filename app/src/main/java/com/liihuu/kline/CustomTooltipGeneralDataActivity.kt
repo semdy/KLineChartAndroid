@@ -3,20 +3,20 @@ package com.liihuu.kline
 import android.graphics.Color
 import android.graphics.Paint
 import android.os.Bundle
+import com.liihuu.kline.databinding.ActivityBasicKlineBinding
 import com.liihuu.kline.utils.formatDate
 import com.liihuu.kline.utils.formatDecimal
 import com.liihuu.klinechart.component.Tooltip
 import com.liihuu.klinechart.model.KLineModel
-import kotlinx.android.synthetic.main.kline_layout.*
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-30-10:43
  */
-class CustomTooltipGeneralDataActivity : BasicKLineActivity() {
+class CustomTooltipGeneralDataActivity : BasicKLineActivity<ActivityBasicKlineBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        k_line_chart.tooltip.generalDataFormatter = object: Tooltip.GeneralDataFormatter {
+        binding.klineLayout.kLineChart.tooltip.generalDataFormatter = object: Tooltip.GeneralDataFormatter {
             override fun generatedLabels(): MutableList<String> = resources.getStringArray(R.array.tooltip_general_data_labels).toMutableList()
 
             override fun generatedValues(kLineModel: KLineModel): MutableList<String> {

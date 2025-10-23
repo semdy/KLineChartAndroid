@@ -6,29 +6,37 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.liihuu.kline.databinding.ActivityMainBinding
 import com.liihuu.kline.model.UiInfoModel
 import com.liihuu.kline.utils.DataUtils
-import kotlinx.android.synthetic.main.activity_main.*
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-23-20:14
  */
-class MainActivity : BasicActivity() {
+class MainActivity : BasicActivity<ActivityMainBinding>() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setToolbarHomeAsUpEnabled(false)
         val layoutManager = LinearLayoutManager(this)
         layoutManager.orientation = LinearLayoutManager.VERTICAL
-        recycler_view.layoutManager = layoutManager
-        recycler_view.itemAnimator = DefaultItemAnimator()
-        recycler_view.adapter = UiInfoAdapter()
+        binding.recyclerView.layoutManager = layoutManager
+        binding.recyclerView.itemAnimator = DefaultItemAnimator()
+        binding.recyclerView.adapter = UiInfoAdapter()
     }
 
-    override fun generatedLayoutId(): Int = R.layout.activity_main
+    override fun getViewBindingInflater(): (LayoutInflater) -> ActivityMainBinding {
+        return ActivityMainBinding::inflate
+    }
+
+    override fun getToolbarFromBinding(binding: ActivityMainBinding): Toolbar {
+        return binding.appBarLayout.toolbar
+    }
 
     /**
      * ui列表Adapter

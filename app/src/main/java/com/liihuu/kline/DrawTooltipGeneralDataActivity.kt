@@ -2,26 +2,26 @@ package com.liihuu.kline
 
 import android.graphics.*
 import android.os.Bundle
+import com.liihuu.kline.databinding.ActivityBasicKlineBinding
 import com.liihuu.kline.utils.DimensionUtils
 import com.liihuu.kline.utils.MeasureUtils
 import com.liihuu.kline.utils.formatDate
 import com.liihuu.kline.utils.formatDecimal
 import com.liihuu.klinechart.component.Tooltip
 import com.liihuu.klinechart.model.KLineModel
-import kotlinx.android.synthetic.main.kline_layout.*
 import kotlin.math.max
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-28-15:30
  */
-class DrawTooltipGeneralDataActivity : BasicKLineActivity() {
+class DrawTooltipGeneralDataActivity : BasicKLineActivity<ActivityBasicKlineBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val textSize = DimensionUtils.dpToPx(this, 10f)
         val dp5ToPx = DimensionUtils.dpToPx(this, 5f)
         val dp3ToPx = DimensionUtils.dpToPx(this, 3f)
-        k_line_chart.tooltip.drawGeneralDataListener = object: Tooltip.DrawGeneralDataListener {
+        binding.klineLayout.kLineChart.tooltip.drawGeneralDataListener = object: Tooltip.DrawGeneralDataListener {
             override fun draw(
                 canvas: Canvas,
                 paint: Paint,

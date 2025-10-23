@@ -4,14 +4,15 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import androidx.appcompat.app.AlertDialog
+import com.liihuu.kline.databinding.ActivityBasicKlineBinding
 import com.liihuu.klinechart.component.Indicator
-import kotlinx.android.synthetic.main.kline_layout.*
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2018/12/28-20:48
  */
-class StyleSettingActivity : BasicKLineActivity(){
+class StyleSettingActivity : BasicKLineActivity<ActivityBasicKlineBinding>(){
+    
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_kchart_setting, menu)
         return true
@@ -21,19 +22,19 @@ class StyleSettingActivity : BasicKLineActivity(){
         when (item.itemId) {
 
             R.id.grid_line -> {
-                k_line_chart.grid.displayGridLine = !k_line_chart.grid.displayGridLine
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.grid.displayGridLine = !binding.klineLayout.kLineChart.grid.displayGridLine
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.show_hide_vol_index -> {
-                k_line_chart.setShowVolIndicatorChart(!k_line_chart.isDisplayVolChart())
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.setShowVolIndicatorChart(!binding.klineLayout.kLineChart.isDisplayVolChart())
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.show_hide_index -> {
-                val indexType = if (k_line_chart.isDisplayIndicatorChart()) Indicator.Type.NO else Indicator.Type.MACD
-                k_line_chart.setSubIndicatorType(indexType)
-                k_line_chart.invalidate()
+                val indexType = if (binding.klineLayout.kLineChart.isDisplayIndicatorChart()) Indicator.Type.NO else Indicator.Type.MACD
+                binding.klineLayout.kLineChart.setSubIndicatorType(indexType)
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.candle_style -> {
@@ -42,8 +43,8 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.candle_style)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.candle.candleStyle = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.candle.candleStyle = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
@@ -54,25 +55,25 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.main_chart_type)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.candle.chartStyle = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.candle.chartStyle = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
 
             R.id.mark_highest_price -> {
-                k_line_chart.candle.displayHighestPriceMark = !k_line_chart.candle.displayHighestPriceMark
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.candle.displayHighestPriceMark = !binding.klineLayout.kLineChart.candle.displayHighestPriceMark
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.mark_lowest_price -> {
-                k_line_chart.candle.displayLowestPriceMark = !k_line_chart.candle.displayLowestPriceMark
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.candle.displayLowestPriceMark = !binding.klineLayout.kLineChart.candle.displayLowestPriceMark
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.mark_last_price -> {
-                k_line_chart.candle.displayLastPriceMark = !k_line_chart.candle.displayLastPriceMark
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.candle.displayLastPriceMark = !binding.klineLayout.kLineChart.candle.displayLastPriceMark
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.mark_last_price_style -> {
@@ -81,8 +82,8 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.mark_last_price_style)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.candle.lastPriceMarkLineStyle = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.candle.lastPriceMarkLineStyle = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
@@ -93,8 +94,8 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.cross_line_style)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.tooltip.crossLineStyle = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.tooltip.crossLineStyle = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
@@ -105,30 +106,30 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.index_tooltip_text_display_rule)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.tooltip.indicatorDisplayRule = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.tooltip.indicatorDisplayRule = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
 
             R.id.show_hide_x_axis_line -> {
-                k_line_chart.xAxis.displayAxisLine = !k_line_chart.xAxis.displayAxisLine
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.xAxis.displayAxisLine = !binding.klineLayout.kLineChart.xAxis.displayAxisLine
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.show_hide_x_axis_text -> {
-                k_line_chart.xAxis.displayTickText = !k_line_chart.xAxis.displayTickText
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.xAxis.displayTickText = !binding.klineLayout.kLineChart.xAxis.displayTickText
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.show_hide_x_axis_tick_line -> {
-                k_line_chart.xAxis.displayTickLine = !k_line_chart.xAxis.displayTickLine
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.xAxis.displayTickLine = !binding.klineLayout.kLineChart.xAxis.displayTickLine
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.show_hide_x_axis_separator_line -> {
-                k_line_chart.xAxis.displaySeparatorLine = !k_line_chart.xAxis.displaySeparatorLine
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.xAxis.displaySeparatorLine = !binding.klineLayout.kLineChart.xAxis.displaySeparatorLine
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.x_axis_separator_line_style -> {
@@ -137,8 +138,8 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.x_axis_separator_line_style)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.xAxis.separatorLineStyle = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.xAxis.separatorLineStyle = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
@@ -149,20 +150,20 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.y_axis_position)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.yAxis.yAxisPosition = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.yAxis.yAxisPosition = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
 
             R.id.show_hide_y_axis_line -> {
-                k_line_chart.yAxis.displayAxisLine = !k_line_chart.yAxis.displayAxisLine
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.yAxis.displayAxisLine = !binding.klineLayout.kLineChart.yAxis.displayAxisLine
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.show_hide_y_axis_text -> {
-                k_line_chart.yAxis.displayTickText = !k_line_chart.yAxis.displayTickText
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.yAxis.displayTickText = !binding.klineLayout.kLineChart.yAxis.displayTickText
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.y_axis_text_position -> {
@@ -171,21 +172,21 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.y_axis_text_position)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.yAxis.yAxisTextPosition = which
-                        k_line_chart.calcOffsets()
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.yAxis.yAxisTextPosition = which
+                        binding.klineLayout.kLineChart.calcOffsets()
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }
 
             R.id.show_hide_y_axis_tick_line -> {
-                k_line_chart.yAxis.displayTickLine = !k_line_chart.yAxis.displayTickLine
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.yAxis.displayTickLine = !binding.klineLayout.kLineChart.yAxis.displayTickLine
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.show_hide_y_axis_separator_line -> {
-                k_line_chart.yAxis.displaySeparatorLine = !k_line_chart.yAxis.displaySeparatorLine
-                k_line_chart.invalidate()
+                binding.klineLayout.kLineChart.yAxis.displaySeparatorLine = !binding.klineLayout.kLineChart.yAxis.displaySeparatorLine
+                binding.klineLayout.kLineChart.invalidate()
             }
 
             R.id.y_axis_separator_line_style -> {
@@ -194,8 +195,8 @@ class StyleSettingActivity : BasicKLineActivity(){
                     .setTitle(R.string.y_axis_separator_line_style)
                     .setAdapter(arrayAdapter) {
                             dialog, which ->
-                        k_line_chart.yAxis.separatorLineStyle = which
-                        k_line_chart.invalidate()
+                        binding.klineLayout.kLineChart.yAxis.separatorLineStyle = which
+                        binding.klineLayout.kLineChart.invalidate()
                         dialog.dismiss()
                     }.create().show()
             }

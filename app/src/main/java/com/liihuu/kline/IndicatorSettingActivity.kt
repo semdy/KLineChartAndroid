@@ -5,22 +5,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.liihuu.kline.databinding.ActivityIndicatorSettingBinding
 import com.liihuu.klinechart.component.Indicator
-import kotlinx.android.synthetic.main.activity_indicator_setting.*
-import kotlinx.android.synthetic.main.kline_layout.*
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-24-17:30
  */
-class IndicatorSettingActivity : BasicKLineActivity() {
+class IndicatorSettingActivity : BasicKLineActivity<ActivityIndicatorSettingBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initRecyclerView(
-            rv_main_indicator,
+            binding.rvMainIndicator,
             listOf(
                 Indicator.Type.NO, Indicator.Type.MA,
                 Indicator.Type.BOLL, Indicator.Type.SAR
@@ -28,7 +28,7 @@ class IndicatorSettingActivity : BasicKLineActivity() {
             true
         )
         initRecyclerView(
-            rv_sub_indicator,
+            binding.rvSubIndicator,
             listOf(
                 Indicator.Type.NO, Indicator.Type.MACD,
                 Indicator.Type.MA, Indicator.Type.VOL,
@@ -53,16 +53,22 @@ class IndicatorSettingActivity : BasicKLineActivity() {
         val indicatorAdapter = IndicatorAdapter(dataList)
         indicatorAdapter.onItemClick = {
             if (isMainIndicator) {
-                k_line_chart.setMainIndicatorType(it)
+                binding.klineLayout.kLineChart.setMainIndicatorType(it)
             } else {
-                k_line_chart.setSubIndicatorType(it)
+                binding.klineLayout.kLineChart.setSubIndicatorType(it)
             }
 
         }
         recyclerView.adapter = indicatorAdapter
     }
 
-    override fun generatedLayoutId(): Int = R.layout.activity_indicator_setting
+    override fun getViewBindingInflater(): (LayoutInflater) -> ActivityIndicatorSettingBinding {
+        return ActivityIndicatorSettingBinding::inflate
+    }
+
+    override fun getToolbarFromBinding(binding: ActivityIndicatorSettingBinding): Toolbar {
+        return binding.appBarLayout.toolbar
+    }
 
     /**
      * 指标adapter

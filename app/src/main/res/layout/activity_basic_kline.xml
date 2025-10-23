@@ -5,8 +5,8 @@
 	android:layout_height="match_parent"
 	android:orientation="vertical"
 	android:fitsSystemWindows="true">
-	<include layout="@layout/app_bar_layout"/>
+	<include layout="@layout/app_bar_layout" android:id="@+id/app_bar_layout" />
 
-	<include layout="@layout/kline_layout"/>
+	<include layout="@layout/kline_layout" android:id="@+id/kline_layout" />
 
 </LinearLayout>

@@ -2,15 +2,15 @@ package com.liihuu.kline
 
 import android.graphics.*
 import android.os.Bundle
+import com.liihuu.kline.databinding.ActivityBasicKlineBinding
 import com.liihuu.kline.utils.DimensionUtils
 import com.liihuu.klinechart.component.Candle
-import kotlinx.android.synthetic.main.kline_layout.*
 
 /**
  * @Author lihu hu_li888@foxmail.com
  * @Date 2019-09-24-21:26
  */
-class DrawPriceMarkActivity : BasicKLineActivity() {
+class DrawPriceMarkActivity : BasicKLineActivity<ActivityBasicKlineBinding>() {
     private val lastPricePath = Path()
 
     private var priceTextSize: Float = 0f
@@ -28,7 +28,7 @@ class DrawPriceMarkActivity : BasicKLineActivity() {
         dp2ToPx = DimensionUtils.dpToPx(this, 2f)
         dp4ToPx = DimensionUtils.dpToPx(this, 4f)
         dp6ToPx = DimensionUtils.dpToPx(this, 5f)
-        k_line_chart.candle.drawPriceMarkListener = object : Candle.DrawPriceMarkListener {
+        binding.klineLayout.kLineChart.candle.drawPriceMarkListener = object : Candle.DrawPriceMarkListener {
             override fun draw(
                 canvas: Canvas,
                 paint: Paint,
